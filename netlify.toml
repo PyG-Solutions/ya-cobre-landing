@@ -1,0 +1,6 @@
+# Landing estática (carpeta landing/). Netlify define $URL con la dirección del sitio.
+# APP_URL: dirección de la app en Render, sin "/" final.
+[build]
+  publish = "."
+  environment = { APP_URL = "https://ya-cobre.onrender.com" }
+  command = 'test -n "$APP_URL" && sed -i "s|__SITE_URL__|$URL|g; s|__APP_URL__|$APP_URL|g" *.html robots.txt sitemap.xml'

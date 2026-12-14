@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ya Cobré: cobra con CoDi al entregar tu pedido o servicio</title>
+<meta name="description" content="App para negocios que cobran al terminar: genera un QR de CoDi, tu cliente paga desde su banco y ves “Pagado” solo cuando el pago está confirmado. Sin efectivo ni capturas falsas.">
+<link rel="canonical" href="__SITE_URL__/">
+<meta name="theme-color" content="#1E1E24">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:site_name" content="Ya Cobré">
+<meta property="og:title" content="Ya Cobré: cobra al terminar y confirma al momento">
+<meta property="og:description" content="Cobros con QR de CoDi para shows, entregas y servicios que se pagan al final.">
+<meta property="og:url" content="__SITE_URL__/">
+<meta property="og:image" content="__SITE_URL__/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add("js")</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"SoftwareApplication","name":"Ya Cobré","applicationCategory":"BusinessApplication","operatingSystem":"Android, Web","inLanguage":"es-MX","url":"__SITE_URL__/","description":"App para generar cobros CoDi por pedido o servicio y confirmar el pago.","author":{"@id":"#pyg"}},
+{"@type":"Organization","@id":"#pyg","name":"PyG Solutions","email":"pixxelygunga@gmail.com","founder":[{"@type":"Person","name":"Antonio Vela García"},{"@type":"Person","name":"Jahdai Abiram Olvera Martínez"}]},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"¿Qué es CoDi?","acceptedAnswer":{"@type":"Answer","text":"Es el sistema de cobro digital del Banco de México: se escanea un QR y se paga desde la app del banco."}},
+{"@type":"Question","name":"¿Ya Cobré se queda con mi dinero en algún momento?","acceptedAnswer":{"@type":"Answer","text":"No. El pago llega directo a la cuenta de cobro del dueño; la app solo genera el cobro y muestra su estado."}},
+{"@type":"Question","name":"¿Se puede registrar efectivo?","acceptedAnswer":{"@type":"Answer","text":"No en esta versión. El cobro es solo por la app, para que no haya dudas sobre lo que se pagó."}},
+{"@type":"Question","name":"¿Qué pasa si el cliente no paga?","acceptedAnswer":{"@type":"Answer","text":"El pedido queda pendiente o vencido en el panel del dueño. Se puede generar un QR nuevo y no puede marcarse como realizado."}},
+{"@type":"Question","name":"¿Cómo se hace una devolución?","acceptedAnswer":{"@type":"Answer","text":"Un pago ya liquidado no se puede revertir desde la app. La devolución la hace el negocio directamente con su cliente."}},
+{"@type":"Question","name":"¿La confirmación sirve como comprobante?","acceptedAnswer":{"@type":"Answer","text":"No es un comprobante fiscal ni bancario. El comprobante de tu cliente es el de su app bancaria."}}]}
+]}
+</script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="top">
+  <a class="brand" href="#"><img src="logo.svg" alt="" width="40" height="40">Ya Cobré</a>
+  <nav aria-label="Secciones">
+    <a href="#origen">Por qué</a>
+    <a href="#como">Cómo funciona</a>
+    <a href="#funciones">Funciones</a>
+    <a href="#dinero">Tu dinero</a>
+    <a href="#preguntas">Preguntas</a>
+  </nav>
+  <a class="btn small" href="__APP_URL__">Probar la demo</a>
+</header>
+
+<main id="contenido">
+  <!-- HERO -->
+  <section class="hero wrap">
+    <div class="hero-copy">
+      <p class="pill"><span class="dot" aria-hidden="true"></span>Cobros por CoDi para negocios que cobran al final</p>
+      <h1>Termina el servicio. Cobra. <em>Confírmalo ahí mismo.</em></h1>
+      <p class="lead">Ya Cobré genera un QR de CoDi por cada pedido. Tu cliente paga desde la app de su banco y la pantalla cambia a “Pagado” solo cuando el pago está confirmado.</p>
+      <div class="actions">
+        <a class="btn" href="#descarga">Descargar para Android</a>
+        <a class="btn ghost" href="__APP_URL__">Probar en el navegador</a>
+      </div>
+      <ul class="chips">
+        <li>Sin efectivo</li><li>Sin intermediarios</li><li>Confirmación en tiempo real</li>
+      </ul>
+    </div>
+
+    <div class="stage" aria-hidden="true">
+      <div class="glow"></div>
+      <div class="phone back">
+        <div class="screen">
+          <p class="app-h">Hoy</p>
+          <p class="big">$1,850.00</p>
+          <p class="tiny">6 pedidos pagados</p>
+          <div class="bars">
+            <div><span>Luis</span><i style="--w:92%"></i><b>$900</b></div>
+            <div><span>Ana</span><i style="--w:66%"></i><b>$650</b></div>
+            <div><span>Tú</span><i style="--w:30%"></i><b>$300</b></div>
+          </div>
+        </div>
+      </div>
+      <div class="phone front">
+        <div class="screen swap">
+          <div class="state wait">
+            <p class="biz">Pizzas Demo</p>
+            <p>2 pizzas grandes</p>
+            <p class="amount">$350.00</p>
+            <img class="qr" src="qr-ejemplo.svg" alt="" width="170" height="170">
+            <p class="tiny">Esperando pago…</p>
+          </div>
+          <div class="state paid">
+            <p class="check">✔ Pagado</p>
+            <p class="amount">$350.00</p>
+            <p class="biz">Pizzas Demo</p>
+            <p>2 pizzas grandes</p>
+            <p class="tiny">Confirmado por Pey</p>
+          </div>
+        </div>
+      </div>
+      <div class="toast"><span class="tick">✔</span><div><b>Pago recibido</b><small>$350.00 · Pizzas Demo</small></div></div>
+    </div>
+  </section>
+  <p class="wrap fine center">Pantallas ilustrativas con datos de ejemplo.</p>
+
+  <!-- PARA QUIÉN -->
+  <section class="wrap who reveal" aria-label="Para quién es">
+    <p>Hecha para quien cobra cuando termina:</p>
+    <ul>
+      <li>🎈 Shows y fiestas</li><li>🛵 Entregas a domicilio</li><li>🔧 Servicios técnicos</li><li>🧾 Ventas con pago al final</li>
+    </ul>
+  </section>
+
+  <!-- ORIGEN + FRASES -->
+  <section id="origen" class="band">
+    <div class="wrap">
+      <div class="split reveal">
+        <h2>Hacer bien tu trabajo es la parte fácil</h2>
+        <div>
+          <p class="lead">Terminas el servicio, el cliente queda contento… y empieza lo incómodo: “no traigo cambio”, “te transfiero al rato”, una captura que nadie puede confirmar.</p>
+          <p>Lo vivimos en carne propia. Uno de nosotros programa de día y atiende clientes los fines de semana, y conoce esa espera con todo ya guardado, sin saber si el pago es real. Ya Cobré existe para que cobrar deje de ser un problema.</p>
+        </div>
+      </div>
+
+      <h2 class="sub reveal">Frases que te ahorramos</h2>
+      <div class="chat">
+        <div class="pair reveal"><p class="bubble in">¿Será real ese comprobante?</p><p class="bubble out"><b>Te ahorramos la angustia.</b> Una captura no es un pago: “Pagado” solo aparece cuando está confirmado.</p></div>
+        <div class="pair reveal"><p class="bubble in">Híjole, no traigo cambio.</p><p class="bubble out"><b>Se acabó la desesperación.</b> El QR cobra el monto exacto; nadie busca billetes ni corre a la tienda.</p></div>
+        <div class="pair reveal"><p class="bubble in">Es que no traigo efectivo.</p><p class="bubble out"><b>Sin pena y sin “luego te pago”.</b> Tu cliente paga desde la app de su banco, ahí mismo.</p></div>
+        <div class="pair reveal"><p class="bubble in">Jefe, ¿ya cayó?</p><p class="bubble out"><b>Adiós a la espera incómoda.</b> Tu equipo lo ve en pantalla y tú lo tienes registrado.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CÓMO FUNCIONA -->
+  <section id="como" class="wrap">
+    <h2 class="reveal">Del pedido al “Pagado” en cuatro pasos</h2>
+    <ol class="steps">
+      <li class="reveal">
+        <div class="mini"><span class="field">Ana · 2 pizzas grandes</span><span class="field">$350.00</span><span class="field pick">Asignado a Luis</span></div>
+        <h3>El dueño programa el cobro</h3><p>Cliente, concepto, monto y quién lo atiende.</p>
+      </li>
+      <li class="reveal">
+        <div class="mini"><span class="tiny">Mi pedido</span><span class="big">Cobrar $350.00</span><span class="btn small">Generar cobro</span></div>
+        <h3>El empleado sabe qué cobrar</h3><p>Abre su pedido y ve a quién y cuánto, sin llamadas.</p>
+      </li>
+      <li class="reveal">
+        <div class="mini"><img class="qr s" src="qr-ejemplo.svg" alt="" width="96" height="96"><span class="tiny">Pizzas Demo · $350.00</span></div>
+        <h3>El cliente escanea el QR</h3><p>Ve el negocio, el concepto y el monto exacto antes de pagar.</p>
+      </li>
+      <li class="reveal">
+        <div class="mini ok"><span class="check s">✔ Pagado</span><span class="tiny">Registro guardado</span></div>
+        <h3>Todos quedan enterados</h3><p>La pantalla dice “Pagado” y el dueño tiene el registro de cuánto y cuándo.</p>
+      </li>
+    </ol>
+  </section>
+
+  <!-- FUNCIONES (BENTO) -->
+  <section id="funciones" class="band">
+    <div class="wrap">
+      <h2 class="reveal">Todo lo que necesitas para cobrar sin dudas</h2>
+      <div class="bento">
+        <article class="card a reveal">
+          <h3>Cobro con QR de CoDi</h3>
+          <p>Un QR por pedido, con el nombre de tu negocio, el concepto y el monto exacto. Si vence, generas otro.</p>
+          <div class="ui qrline"><img class="qr s" src="qr-ejemplo.svg" alt="" width="88" height="88"><div><b>Pizzas Demo</b><span>2 pizzas grandes</span><strong>$350.00</strong></div></div>
+        </article>
+        <article class="card b reveal">
+          <h3>Panel del día en vivo</h3>
+          <p>Cuánto se cobró, por empleado y por tipo de pedido.</p>
+          <div class="ui bars"><div><span>Luis</span><i style="--w:92%"></i><b>$900</b></div><div><span>Ana</span><i style="--w:66%"></i><b>$650</b></div></div>
+        </article>
+        <article class="card c reveal">
+          <h3>Registro de cada pago</h3>
+          <p>Sabes qué pasó con cada cobro y cuándo.</p>
+          <div class="ui log"><div><span>14:32</span><b>Pago recibido</b><em>Pagado</em></div><div><span>14:29</span><b>QR generado</b><em>Pendiente</em></div></div>
+        </article>
+        <article class="card d reveal">
+          <h3>Tu equipo, cada quien con lo suyo</h3>
+          <p>Invitas a tus empleados al negocio. Cada uno ve solo sus pedidos; tú ves todo.</p>
+        </article>
+        <article class="card e reveal">
+          <h3>Sin “Pagado”, no hay “Entregado”</h3>
+          <p>Un pedido sin pago no se puede marcar como entregado ni como servicio realizado.</p>
+        </article>
+        <article class="card f reveal">
+          <h3>Seguridad de fábrica</h3>
+          <p>Confirmación firmada, claves cifradas y negocios aislados entre sí.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- DINERO -->
+  <section id="dinero" class="wrap">
+    <div class="split reveal">
+      <h2>Sin intermediarios: el dinero cae en la cuenta del dueño</h2>
+      <p class="lead">Ya Cobré no recibe, guarda ni reparte tu dinero. El pago va por CoDi a la cuenta de cobro del dueño, aunque quien muestre el QR sea un empleado.</p>
+    </div>
+    <div class="flow reveal" role="img" aria-label="El dinero va del cliente a la cuenta del dueño; Ya Cobré solo recibe el aviso">
+      <div class="node"><span>1</span>Cliente<small>paga desde su banco</small></div>
+      <div class="arrow money">dinero</div>
+      <div class="node"><span>2</span>CoDi y Pey<small>liquidan el pago</small></div>
+      <div class="arrow money">dinero</div>
+      <div class="node win"><span>3</span>Cuenta del dueño<small>recibe directo</small></div>
+      <div class="side">
+        <div class="arrow info">↓ solo un aviso firmado</div>
+        <div class="node ghost">Ya Cobré<small>marca “Pagado”. No toca el dinero.</small></div>
+      </div>
+    </div>
+    <ul class="checks reveal">
+      <li>“Pagado” aparece únicamente con la confirmación firmada de Pey, nunca por una captura.</li>
+      <li>La clave de cobro de cada negocio se guarda cifrada.</li>
+      <li>Cada negocio solo ve sus propios datos.</li>
+      <li>No guardamos los datos bancarios de quien paga.</li>
+    </ul>
+    <p class="note reveal"><b>Sobre la demo del hackatón:</b> los cobros reales llegan a una cuenta de prueba de Pey, autorizada por su soporte. Lo que pagues en la demo no se devuelve.</p>
+  </section>
+
+  <!-- DESCARGA -->
+  <section id="descarga" class="wrap">
+    <div class="cta reveal">
+      <div>
+        <h2>Pruébala hoy en tu Android</h2>
+        <p>Todavía no está en Google Play. Escanea el código para bajar el instalador (APK); tu teléfono te pedirá permiso para instalar apps de este origen.</p>
+        <div class="actions">
+          <a class="btn" href="https://expo.dev/artifacts/eas/ftCgTacXK0Q2_7eDlsa4FV2j8qNxB5voXIuavJEznWo.apk">Descargar APK</a>
+          <a class="btn ghost" href="__APP_URL__">Abrir la versión web</a>
+        </div>
+        <p class="fine">¿iPhone o computadora? Usa la versión web.</p>
+      </div>
+      <a class="apk" href="https://expo.dev/artifacts/eas/ftCgTacXK0Q2_7eDlsa4FV2j8qNxB5voXIuavJEznWo.apk"><img src="qr-apk.svg" alt="Código QR para descargar el APK de Ya Cobré" width="220" height="220"></a>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="preguntas" class="wrap narrow">
+    <h2 class="reveal">Preguntas frecuentes</h2>
+    <details><summary>¿Qué es CoDi?</summary><p>Es el sistema de cobro digital del Banco de México: se escanea un QR y se paga desde la app del banco.</p></details>
+    <details><summary>¿Ya Cobré se queda con mi dinero en algún momento?</summary><p>No. El pago llega directo a la cuenta de cobro del dueño; la app solo genera el cobro y muestra su estado.</p></details>
+    <details><summary>¿Se puede registrar efectivo?</summary><p>No en esta versión. El cobro es solo por la app, para que no haya dudas sobre lo que se pagó.</p></details>
+    <details><summary>¿Qué pasa si el cliente no paga?</summary><p>El pedido queda pendiente o vencido en el panel del dueño. Se puede generar un QR nuevo y no puede marcarse como realizado.</p></details>
+    <details><summary>¿Cómo se hace una devolución?</summary><p>Un pago ya liquidado no se puede revertir desde la app. La devolución la hace el negocio directamente con su cliente.</p></details>
+    <details><summary>¿La confirmación sirve como comprobante?</summary><p>No es un comprobante fiscal ni bancario. El comprobante de tu cliente es el de su app bancaria.</p></details>
+  </section>
+
+  <!-- EQUIPO -->
+  <section class="band">
+    <div class="wrap">
+      <h2 class="reveal">Quiénes la hacemos</h2>
+      <div class="people">
+        <article class="reveal"><span class="avatar" aria-hidden="true">AV</span><h3>Ing. Antonio Vela García</h3><p>Creador de Ya Cobré y fundador de PyG Solutions</p></article>
+        <article class="reveal"><span class="avatar" aria-hidden="true">JO</span><h3>Lic. Jahdai Abiram Olvera Martínez</h3><p>Creador de Ya Cobré y fundador de PyG Solutions</p></article>
+      </div>
+      <p>¿Quieres usarla en tu negocio o tienes una duda? <a href="mailto:pixxelygunga@gmail.com">pixxelygunga@gmail.com</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>Proyecto del Hackatón México 2026, integrado con el API de Pey. No es un producto oficial ni respaldado por Pey ni por el Banco de México. CoDi es marca del Banco de México.</p>
+  <p><a href="privacidad.html">Aviso de privacidad</a></p>
+</footer>
+
+<a class="sticky" href="__APP_URL__">Probar la demo</a>
+<script>
+if ("IntersectionObserver" in window) {
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .15 });
+  document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+} else document.querySelectorAll(".reveal").forEach((el) => el.classList.add("in"));
+</script>
+</body>
+</html>
